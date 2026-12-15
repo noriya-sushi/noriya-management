@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Noriya Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;background:#171717;border-bottom:1px solid #51452d}
+.logo{font-size:30px;font-weight:900;letter-spacing:5px;color:#d8b65f}
+small{color:#aaa}
+main{padding:18px;max-width:900px;margin:auto}
+h2{color:#d8b65f}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#202020;padding:18px;border:1px solid #39342a;border-radius:14px}
+.value{font-size:25px;font-weight:bold;margin-top:12px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+button{background:#292929;color:#fff;border:1px solid #655333;border-radius:10px;padding:13px;font-weight:bold}
+button.active{background:#d8b65f;color:#111}
+input,select{width:100%;padding:13px;margin:7px 0;background:#222;color:white;border:1px solid #555;border-radius:9px}
+.action{background:#d8b65f;color:#111;width:100%;margin-top:8px}
+.panel{background:#1b1b1b;border-radius:14px;padding:16px;margin-top:14px}
+.item{padding:12px 0;border-bottom:1px solid #393939;display:flex;justify-content:space-between;gap:8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NORIYA</div>
+<div>MANAGEMENT · İDARƏETMƏ SİSTEMİ</div>
+<small>Biznes idarəetmə paneli · AZN</small>
+</header>
+<main>
+<h2>İdarə paneli</h2>
+<div class="cards">
+<div class="card">Kassa<div class="value" id="cash">0.00 ₼</div></div>
+<div class="card">Satış sayı<div class="value" id="count">0</div></div>
+<div class="card">Anbar məhsulları<div class="value" id="stockcount">0</div></div>
+<div class="card">Xərclər<div class="value" id="expenses">0.00 ₼</div></div>
+</div>
+<nav>
+<button class="active" onclick="show('home',this)">Əsas</button>
+<button onclick="show('sale',this)">Kassa</button>
+<button onclick="show('stock',this)">Anbar</button>
+<button onclick="show('expense',this)">Xərclər</button>
+<button onclick="show('report',this)">Hesabat</button>
+<button onclick="show('staff',this)">İşçilər</button>
+</nav>
+<section id="home" class="panel">
+<h2>Xoş gəlmisən!</h2>
+<p>Noriya gündəlik idarəetmə sistemi.</p>
+<p>Satış və anbar əməliyyatlarını buradan idarə et.</p>
+</section>
+<section id="sale" class="panel hidden">
+<h2>Yeni satış</h2>
+<input id="product" placeholder="Məhsulun adı">
+<input id="price" type="number" step="0.01" placeholder="Qiymət (AZN)">
+<select id="payment"><option>Nağd</option><option>Bank kartı</option></select>
+<button class="action" onclick="addSale()">Satışı qeydə al</button>
+<div id="sales"></div>
+</section>
+<section id="stock" class="panel hidden">
+<h2>Anbar</h2>
+<input id="stockname" placeholder="Məhsul adı">
+<input id="quantity" type="number" step="0.01" placeholder="Miqdar">
+<select id="unit"><option>ədəd</option><option>kq</option><option>qram</option><option>litr</option><option>paket</option></select>
+<button class="action" onclick="addStock()">Anbara əlavə et</button>
+<div id="stocks"></div>
+</section>
+<section id="expense" class="panel hidden">
+<h2>Yeni xərc</h2>
+<input id="expname" placeholder="Xərcin adı">
+<input id="expvalue" type="number" step="0.01" placeholder="Məbləğ (AZN)">
+<button class="action" onclick="addExpense()">Xərci qeydə al</button>
+<div id="expenseList"></div>
+</section>
+<section id="report" class="panel hidden">
+<h2>Hesabat</h2>
+<div id="reportdata"></div>
+</section>
+<section id="staff" class="panel hidden">
+<h2>İşçilər</h2>
+<p>İşçi hesabları və səlahiyyətləri növbəti mərhələdə qurulacaq.</p>
+</section>
+</main>
+<script>
+let data=JSON.parse(localStorage.getItem('noriya')||'{"sales":[],"stocks":[],"expenses":[]}');
+function save(){localStorage.setItem('noriya',JSON.stringify(data));render()}
+function show(id,btn){
+document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');render();
+}
+function addSale(){
+let name=document.getElementById('product').value;
+let price=Number(document.getElementById('price').value);
+if(!name||price<=0)return alert('Məhsul və düzgün qiymət daxil et');
+data.sales.push({name,price,payment:document.getElementById('payment').value,date:new Date().toLocaleString('az-AZ')});
+document.getElementById('product').value='';
+document.getElementById('price').value='';save();
+}
+function addStock(){
+let name=document.getElementById('stockname').value;
+let qty=Number(document.getElementById('quantity').value);
+if(!name||qty<=0)return alert('Məhsul və miqdar daxil et');
+let old=data.stocks.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.unit===unit.value);
+if(old)old.qty+=qty;else data.stocks.push({name,qty,unit:unit.value});
+document.getElementById('stockname').value='';
+document.getElementById('quantity').value='';save();
+}
+function addExpense(){
+let name=expname.value,amount=Number(expvalue.value);
+if(!name||amount<=0)return alert('Xərc və məbləğ daxil et');
+data.expenses.push({name,amount});
+expname.value='';expvalue.value='';save();
+}
+function render(){
+let total=data.sales.reduce((s,x)=>s+x.price,0);
+let costs=data.expenses.reduce((s,x)=>s+x.amount,0);
+cash.textContent=total.toFixed(2)+' ₼';
+count.textContent=data.sales.length;
+stockcount.textContent=data.stocks.length;
+expenses.textContent=costs.toFixed(2)+' ₼';
+sales.innerHTML=data.sales.slice().reverse().map(x=>`<div class="item">${x.name} · ${x.payment}<b>${x.price.toFixed(2)} ₼</b></div>`).join('');
+stocks.innerHTML=data.stocks.map(x=>`<div class="item">${x.name}<b>${x.qty} ${x.unit}</b></div>`).join('');
+expenseList.innerHTML=data.expenses.map(x=>`<div class="item">${x.name}<b>${x.amount.toFixed(2)} ₼</b></div>`).join('');
+reportdata.innerHTML=`Ümumi satış: <b>${total.toFixed(2)} ₼</b><br><br>Xərclər: <b>${costs.toFixed(2)} ₼</b><br><br>Fərq: <b>${(total-costs).toFixed(2)} ₼</b>`;
+}
+render();
+</script>
+</body>
+</html>
