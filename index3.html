@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noriya Management</title>
+<style>
+:root{--bg:#101113;--panel:#1b1d20;--panel2:#22252a;--gold:#c9a96e;--gold2:#e5c58c;--text:#f4f1e9;--muted:#99988f;--line:#34363b;--green:#82a78b;--red:#c96e6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{height:66px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#17191c;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--gold2)}
+.logo small{display:block;font-size:9px;letter-spacing:4px;color:var(--muted);font-weight:500}
+.header-right{font-size:12px;color:var(--muted)}
+.layout{display:flex;min-height:calc(100vh - 66px)}
+nav{width:220px;flex-shrink:0;background:#151719;border-right:1px solid var(--line);padding:14px 10px}
+nav button{width:100%;border:0;background:transparent;color:#bbb;text-align:left;padding:13px 12px;border-radius:10px;margin:2px 0;font-size:13px}
+nav button.active,nav button:hover{background:#30291f;color:var(--gold2)}
+main{padding:22px;width:100%;max-width:1250px;margin:auto}
+h1{font-size:24px;margin:0 0 7px}
+.sub{font-size:12px;color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:20px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:24px;color:var(--gold2);margin-top:9px}
+.card{margin-bottom:15px}
+.card h3{margin:0 0 15px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{flex:1;min-width:130px}
+label{display:block;font-size:11px;color:var(--muted);margin:10px 0 6px}
+input,select{width:100%;background:#111315;color:white;border:1px solid #41444a;border-radius:9px;padding:12px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.btn{border:0;background:var(--gold);color:#171717;padding:11px 15px;border-radius:9px;font-weight:700;font-size:12px}
+.btn.secondary{background:#34373c;color:white}
+.btn.danger{background:#663737;color:white}
+.btn.small{padding:7px 10px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:450px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--gold2);font-weight:600}
+.table-wrap{overflow-x:auto}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}
+.hidden{display:none!important}
+.pill{display:inline-block;background:#30291f;color:var(--gold2);padding:5px 9px;border-radius:20px;font-size:10px}
+.total{font-size:23px;color:var(--gold2);font-weight:800}
+.menu-item{padding:12px;background:#242629;border-radius:10px;margin:7px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.menu-item b{font-size:13px}
+.menu-item small{display:block;color:var(--muted);margin-top:4px}
+#login{position:fixed;inset:0;background:#101113;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginbox{width:100%;max-width:350px;background:var(--panel);border:1px solid var(--gold);padding:28px;border-radius:18px;text-align:center}
+.loginbox .logo{font-size:30px;margin-bottom:25px}
+.loginbox input{margin:7px 0}
+.mobilebar{display:none}
+@media(max-width:700px){
+ .layout{display:block}
+ nav{width:100%;display:flex;overflow-x:auto;padding:7px;border-right:0;border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:4}
+ nav button{white-space:nowrap;width:auto;flex-shrink:0;padding:11px}
+ main{padding:16px 12px}
+ h1{font-size:21px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:20px}
+ .row>.field{min-width:100%}
+ .row>.btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+ <div class="loginbox">
+  <div class="logo">NORIYA<small>MANAGEMENT SYSTEM</small></div>
+  <p style="color:#aaa;font-size:12px">İdarəetmə panelinə giriş</p>
+  <input id="loginUser" placeholder="İstifadəçi adı" value="admin">
+  <input id="loginPass" type="password" placeholder="Şifrə" value="123456">
+  <button class="btn" style="width:100%;margin-top:12px" onclick="login()">SİSTEMƏ DAXİL OL</button>
+  <p id="loginError" style="color:#d77;font-size:12px"></p>
+ </div>
+</div>
+
+<header>
+ <div class="logo">NORIYA<small>MANAGEMENT</small></div>
+ <div class="header-right"><span id="userLabel">Admin</span> · <button class="btn secondary small" onclick="logout()">Çıxış</button></div>
+</header>
+
+<div class="layout">
+<nav id="nav">
+ <button class="active" onclick="page('dashboard',this)">◈ İdarə paneli</button>
+ <button onclick="page('categories',this)">▦ Kateqoriyalar</button>
+ <button onclick="page('products',this)">◉ Menyu çeşidləri</button>
+ <button onclick="page('recipes',this)">▤ Reseptura</button>
+ <button onclick="page('stock',this)">▣ Anbar</button>
+ <button onclick="page('sales',this)">▧ Kassa / Satış</button>
+ <button onclick="page('history',this)">◷ Satış tarixçəsi</button>
+ <button onclick="page('employees',this)">♙ İşçilər</button>
+ <button onclick="page('expenses',this)">↘ Xərclər</button>
+ <button onclick="page('reports',this)">▥ Hesabatlar</button>
+ <button onclick="page('settings',this)">⚙ Parametrlər</button>
+</nav>
+
+<main>
+<section id="dashboard">
+ <h1>İdarə paneli</h1><div class="sub">Noriya Sushi & Rolls · Ümumi vəziyyət</div>
+ <div class="grid">
+  <div class="stat"><span>Ümumi satış</span><strong id="dSales">0.00 ₼</strong></div>
+  <div class="stat"><span>Satış sayı</span><strong id="dCount">0</strong></div>
+  <div class="stat"><span>Menyu çeşidləri</span><strong id="dProducts">0</strong></div>
+  <div class="stat"><span>Anbar məhsulları</span><strong id="dStock">0</strong></div>
+ </div>
+ <div class="card"><h3>Son satışlar</h3><div id="recentSales" class="empty">Hələ satış yoxdur.</div></div>
+ <div class="card"><h3>Sistem haqqında</h3><p style="font-size:12px;color:#aaa;line-height:1.8">Əvvəlcə kateqoriyaları yaradın. Sonra menyu çeşidlərini əlavə edin, anbara ərzaqları daxil edin və hər çeşid üçün reseptura hazırlayın.</p></div>
+</section>
+
+<section id="categories" class="hidden">
+ <h1>Kateqoriyalar</h1><div class="sub">Menyu bölmələrini özünüz yaradın.</div>
+ <div class="card">
+  <h3>Yeni kateqoriya</h3>
+  <div class="row"><div class="field"><label>Kateqoriya adı</label><input id="catName" placeholder="Məsələn: MAKI"></div><button class="btn" onclick="addCategory()">Əlavə et</button></div>
+ </div>
+ <div class="card"><h3>Kateqoriyalar siyahısı</h3><div id="catList"></div></div>
+</section>
+
+<section id="products" class="hidden">
+ <h1>Menyu çeşidləri</h1><div class="sub">Satışa təqdim etdiyiniz bütün məhsullar.</div>
+ <div class="card">
+  <h3>Yeni çeşid əlavə et</h3>
+  <div class="row">
+   <div class="field"><label>Məhsulun adı</label><input id="prodName" placeholder="Məsələn: Philadelphia Roll"></div>
+   <div class="field"><label>Kateqoriya</label><select id="prodCat"></select></div>
+   <div class="field"><label>Satış qiyməti (AZN)</label><input id="prodPrice" type="number" step=".01" placeholder="9.99"></div>
+   <div class="field"><label>1 porsiyada dilim sayı</label><input id="prodPieces" type="number" value="8"></div>
+  </div>
+  <button class="btn" onclick="addProduct()">Menyuya əlavə et</button>
+ </div>
+ <div class="card"><h3>Menyu siyahısı</h3><div id="productList"></div></div>
+</section>
+
+<section id="recipes" class="hidden">
+ <h1>Reseptura və maya dəyəri</h1><div class="sub">Hər məhsulun bir tam porsiyası üçün ərzaq miqdarını daxil edin.</div>
+ <div class="card">
+  <h3>Reseptura yarat</h3>
+  <label>Məhsul seçin</label><select id="recipeProduct"></select>
+  <div class="row">
+   <div class="field"><label>Anbar məhsulu</label><select id="recipeIngredient"></select></div>
+   <div class="field"><label>Miqdar</label><input id="recipeAmount" type="number" step="0.01" placeholder="100"></div>
+   <button class="btn" onclick="addRecipeLine()">Ərzağı əlavə et</button>
+  </div>
+  <div id="recipeDraft" class="empty">Reseptura üçün ərzaq seçin.</div>
+  <button class="btn" onclick="saveRecipe()">Resepturanı yadda saxla</button>
+ </div>
+ <div class="card"><h3>Hazır resepturalar</h3><div id="recipeList"></div></div>
+</section>
+
+<section id="stock" class="hidden">
+ <h1>Anbar</h1><div class="sub">Ərzaq, qablaşdırma və digər ehtiyatlar.</div>
+ <div class="card">
+  <h3>Anbara yeni məhsul</h3>
+  <div class="row">
+   <div class="field"><label>Məhsul adı</label><input id="stockName" placeholder="Məsələn: Düyü"></div>
+   <div class="field"><label>Ölçü vahidi</label><select id="stockUnit"><option value="q">qram (q)</option><option value="kq">kiloqram (kq)</option><option value="ml">millilitr (ml)</option><option value="l">litr (l)</option><option value="ədəd">ədəd</option></select></div>
+   <div class="field"><label>Miqdar</label><input id="stockQty" type="number" step=".01"></div>
+   <div class="field"><label>Alış qiyməti (AZN)</label><input id="stockPrice" type="number" step=".01"></div>
+  </div>
+  <button class="btn" onclick="addStock()">Anbara əlavə et</button>
+ </div>
+ <div class="card"><h3>Anbar siyahısı</h3><div id="stockList"></div></div>
+</section>
+
+<section id="sales" class="hidden">
+ <h1>Kassa / Satış</h1><div class="sub">Məhsul seçin və porsiya sayını daxil edin.</div>
+ <div class="card">
+  <h3>Satışa məhsul əlavə et</h3>
+  <div class="row">
+   <div class="field"><label>Məhsul</label><select id="saleProduct"></select></div>
+   <div class="field"><label>Porsiya sayı</label><select id="salePortions"><option>0.5</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+   <button class="btn" onclick="addCart()">Səbətə əlavə et</button>
+  </div>
+ </div>
+ <div class="card"><h3>Sifariş səbəti</h3><div id="cartList" class="empty">Səbət boşdur.</div><p>Ümumi məbləğ: <span class="total" id="cartTotal">0.00 ₼</span></p>
+ <div class="row"><div class="field"><label>Ödəniş növü</label><select id="payment"><option>Nəğd</option><option>Bank kartı</option><option>Onlayn</option></select></div><button class="btn" onclick="completeSale()">Satışı tamamla</button></div>
+ </div>
+</section>
+
+<section id="history" class="hidden">
+ <h1>Satış tarixçəsi</h1><div class="sub">Tamamlanmış satışlar.</div><div class="card"><div id="historyList"></div></div>
+</section>
+
+<section id="employees" class="hidden">
+ <h1>İşçilər</h1><div class="sub">İşçi hesabları və vəzifələr.</div>
+ <div class="card"><h3>Yeni işçi</h3>
+  <div class="row">
+   <div class="field"><label>Ad soyad</label><input id="empName"></div>
+   <div class="field"><label>İstifadəçi adı</label><input id="empUser"></div>
+   <div class="field"><label>Şifrə</label><input id="empPass"></div>
+   <div class="field"><label>Vəzifə</label><select id="empRole"><option value="cashier">Kassir</option><option value="chef">Aşpaz</option><option value="delivery">Kuryer</option><option value="manager">Menecer</option></select></div>
+  </div><button class="btn" onclick="addEmployee()">İşçi əlavə et</button>
+ </div>
+ <div class="card"><h3>İşçilər siyahısı</h3><div id="employeeList"></div></div>
+</section>
+
+<section id="expenses" class="hidden">
+ <h1>Xərclər</h1><div class="sub">Gündəlik və digər xərclərin qeydiyyatı.</div>
+ <div class="card"><h3>Yeni xərc</h3>
+  <div class="row"><div class="field"><label>Xərcin adı</label><input id="expenseName" placeholder="Məsələn: Çatdırılma"></div><div class="field"><label>Məbləğ (AZN)</label><input id="expenseAmount" type="number" step=".01"></div><button class="btn" onclick="addExpense()">Yadda saxla</button></div>
+ </div><div class="card"><h3>Xərclər siyahısı</h3><div id="expenseList"></div></div>
+</section>
+
+<section id="reports" class="hidden">
+ <h1>Hesabatlar</h1><div class="sub">Satış və xərclər üzrə ümumi məlumat.</div>
+ <div class="grid">
+  <div class="stat"><span>Ümumi satış</span><strong id="rSales">0 ₼</strong></div>
+  <div class="stat"><span>Ümumi xərclər</span><strong id="rExpenses">0 ₼</strong></div>
+  <div class="stat"><span>Satış minus xərclər</span><strong id="rBalance">0 ₼</strong></div>
+ </div>
+ <div class="card"><h3>Qeyd</h3><p style="font-size:12px;color:#aaa">Bu göstərici satışdan qeyd edilmiş xərclərin çıxılmasıdır. Məhsulların maya dəyəri və digər öhdəliklər daxil edilməyib.</p></div>
+</section>
+
+<section id="settings" class="hidden">
+ <h1>Parametrlər</h1><div class="sub">Sistem məlumatları və ehtiyat nüsxə.</div>
+ <div class="card"><h3>Məlumatların ehtiyat nüsxəsi</h3><p style="font-size:12px;color:#aaa">Məlumatlarınızı JSON faylı kimi telefona yükləyin.</p><button class="btn" onclick="backup()">Ehtiyat nüsxə yarat</button>
+ <label>Əvvəlki ehtiyat nüsxəni bərpa et</label><input type="file" id="restoreFile" accept=".json"><button class="btn secondary" onclick="restore()">Bərpa et</button></div>
+ <div class="card"><h3>Valyuta</h3><span class="pill">AZN · Azərbaycan manatı</span></div>
+ <div class="card"><h3>Giriş məlumatı</h3><p style="font-size:12px;color:#aaa">İlk giriş: admin / 123456</p></div>
+</section>
+</main>
+</div>
+
+<script>
+const KEY="noriya_management_v4";
+let db=JSON.parse(localStorage.getItem(KEY)||"null")||{categories:[],products:[],stock:[],recipes:{},sales:[],employees:[],expenses:[]};
+let current=null,cart=[],draft=[];
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function money(n){return Number(n||0).toFixed(2)+" ₼"}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function login(){
+ let u=document.getElementById("loginUser").value,p=document.getElementById("loginPass").value;
+ let emp=db.employees.find(e=>e.user===u&&e.pass===p);
+ if(u==="admin"&&p==="123456")current={name:"Admin",role:"admin"};
+ else if(emp)current=emp;
+ else{document.getElementById("loginError").textContent="İstifadəçi adı və ya şifrə yanlışdır.";return}
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("userLabel").textContent=current.name;
+ render();
+}
+function logout(){current=null;document.getElementById("login").classList.remove("hidden")}
+function page(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ render();
+}
+function addCategory(){
+ let n=document.getElementById("catName").value.trim();if(!n)return alert("Kateqoriya adını yazın.");
+ db.categories.push({id:id(),name:n});document.getElementById("catName").value="";save();
+}
+function addProduct(){
+ let name=prodName.value.trim(),cat=prodCat.value,price=Number(prodPrice.value),pieces=Number(prodPieces.value);
+ if(!name||!cat||price<=0)return alert("Məhsul, kateqoriya və qiyməti düzgün daxil edin.");
+ db.products.push({id:id(),name,cat,price,pieces:pieces||8});prodName.value="";prodPrice.value="";save();
+}
+function addStock(){
+ let name=stockName.value.trim(),unit=stockUnit.value,qty=Number(stockQty.value),price=Number(stockPrice.value);
+ if(!name||qty<0||price<0)return alert("Məlumatları düzgün daxil edin.");
+ db.stock.push({id:id(),name,unit,qty,price});stockName.value="";stockQty.value="";stockPrice.value="";save();
+}
+function addRecipeLine(){
+ let ingredient=recipeIngredient.value,amount=Number(recipeAmount.value);
+ if(!ingredient||amount<=0)return alert("Ərzaq və miqdar seçin.");
+ let s=db.stock.find(x=>x.id===ingredient);
+ draft.push({stockId:s.id,name:s.name,unit:s.unit,amount});
+ recipeAmount.value="";renderDraft();
+}
+function renderDraft(){
+ recipeDraft.innerHTML=draft.length?draft.map((x,i)=>`<div class="menu-item"><span>${safe(x.name)} · ${x.amount} ${safe(x.unit)}</span><button class="btn danger small" onclick="draft.splice(${i},1);renderDraft()">Sil</button></div>`).join(""):"Reseptura üçün ərzaq seçin.";
+}
+function saveRecipe(){
+ let pid=recipeProduct.value;if(!pid||!draft.length)return alert("Məhsul və ərzaq seçin.");
+ db.recipes[pid]=draft.map(x=>({...x}));draft=[];renderDraft();save();alert("Reseptura yadda saxlandı.");
+}
+function cost(pid){
+ return (db.recipes[pid]||[]).reduce((sum,x)=>{
+  let s=db.stock.find(z=>z.id===x.stockId);if(!s)return sum;
+  let unitPrice=s.price/(s.unit==="kq"?1000:s.unit==="l"?1000:1);
+  return sum+unitPrice*x.amount;
+ },0);
+}
+function addCart(){
+ let p=db.products.find(x=>x.id===saleProduct.value),qty=Number(salePortions.value);
+ if(!p)return alert("Əvvəlcə menyuya məhsul əlavə edin.");
+ cart.push({productId:p.id,name:p.name,qty,price:p.price,amount:p.price*qty});
+ renderCart();
+}
+function renderCart(){
+ cartList.innerHTML=cart.length?cart.map((x,i)=>`<div class="menu-item"><span><b>${safe(x.name)}</b><small>${x.qty} porsiya × ${money(x.price)}</small></span><span>${money(x.amount)} <button class="btn danger small" onclick="cart.splice(${i},1);renderCart()">×</button></span></div>`).join(""):"Səbət boşdur.";
+ cartTotal.textContent=money(cart.reduce((s,x)=>s+x.amount,0));
+}
+function convertAmount(amount,from,to){
+ if(from===to)return amount;
+ if(from==="q"&&to==="kq")return amount/1000;
+ if(from==="kq"&&to==="q")return amount*1000;
+ if(from==="ml"&&to==="l")return amount/1000;
+ if(from==="l"&&to==="ml")return amount*1000;
+ return null;
+}
+function completeSale(){
+ if(!cart.length)return alert("Səbət boşdur.");
+ for(let item of cart){
+  for(let line of db.recipes[item.productId]||[]){
+   let s=db.stock.find(x=>x.id===line.stockId);if(!s)continue;
+   let need=convertAmount(line.amount*item.qty,line.unit,s.unit);
+   if(need===null)return alert(line.name+" üçün ölçü vahidləri uyğun deyil.");
+   if(s.qty<need)return alert("Anbarda "+s.name+" kifayət etmir. Qalıq: "+s.qty+" "+s.unit);
+  }
+ }
+ for(let item of cart){
+  for(let line of db.recipes[item.productId]||[]){
+   let s=db.stock.find(x=>x.id===line.stockId);if(s)s.qty-=convertAmount(line.amount*item.qty,line.unit,s.unit);
+  }
+ }
+ db.sales.unshift({id:id(),date:new Date().toLocaleString("az-AZ"),items:cart.map(x=>({...x})),total:cart.reduce((s,x)=>s+x.amount,0),payment:payment.value});
+ cart=[];save();renderCart();alert("Satış uğurla tamamlandı!");
+}
+function addEmployee(){
+ let name=empName.value.trim(),user=empUser.value.trim(),pass=empPass.value,role=empRole.value;
+ if(!name||!user||!pass)return alert("Bütün məlumatları daxil edin.");
+ if(user==="admin"||db.employees.some(e=>e.user===user))return alert("Bu istifadəçi adı artıq mövcuddur.");
+ db.employees.push({id:id(),name,user,pass,role});empName.value=empUser.value=empPass.value="";save();
+}
+function addExpense(){
+ let name=expenseName.value.trim(),amount=Number(expenseAmount.value);
+ if(!name||amount<=0)return alert("Xərc məlumatlarını düzgün daxil edin.");
+ db.expenses.unshift({id:id(),name,amount,date:new Date().toLocaleString("az-AZ")});expenseName.value=expenseAmount.value="";save();
+}
+function del(arr,idval){if(confirm("Silmək istədiyinizə əminsiniz?")){db[arr]=db[arr].filter(x=>x.id!==idval);save()}}
+function delRecipe(pid){if(confirm("Resepturanı silmək istəyirsiniz?")){delete db.recipes[pid];save()}}
+function backup(){
+ let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="noriya-backup.json";a.click();URL.revokeObjectURL(a.href);
+}
+function restore(){
+ let f=restoreFile.files[0];if(!f)return alert("Əvvəlcə ehtiyat nüsxə faylını seçin.");
+ let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.categories||!x.products||!x.stock)throw 0;db=x;save();alert("Məlumatlar bərpa edildi.");}catch(e){alert("Fayl düzgün ehtiyat nüsxə deyil.");}};r.readAsText(f);
+}
+function render(){
+ catList.innerHTML=db.categories.length?db.categories.map(x=>`<div class="menu-item"><b>${safe(x.name)}</b><button class="btn danger small" onclick="del('categories','${x.id}')">Sil</button></div>`).join(""):'<div class="empty">Kateqoriya yoxdur.</div>';
+ prodCat.innerHTML=db.categories.map(x=>`<option value="${x.id}">${safe(x.name)}</option>`).join("");
+ recipeProduct.innerHTML=db.products.map(x=>`<option value="${x.id}">${safe(x.name)}</option>`).join("");
+ saleProduct.innerHTML=recipeProduct.innerHTML;
+ recipeIngredient.innerHTML=db.stock.map(x=>`<option value="${x.id}">${safe(x.name)} (${safe(x.unit)})</option>`).join("");
+ productList.innerHTML=db.products.length?`<div class="table-wrap"><table><tr><th>Məhsul</th><th>Kateqoriya</th><th>Qiymət</th><th>Maya dəyəri</th><th></th></tr>${db.products.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(db.categories.find(c=>c.id===x.cat)?.name||"—")}</td><td>${money(x.price)}</td><td>${money(cost(x.id))}</td><td><button class="btn danger small" onclick="del('products','${x.id}')">Sil</button></td></tr>`).join("")}</table></div>`:'<div class="empty">Menyu çeşidi yoxdur.</div>';
+ stockList.innerHTML=db.stock.length?`<div class="table-wrap"><table><tr><th>Ərzaq</th><th>Qalıq</th><th>Alış qiyməti</th><th></th></tr>${db.stock.map(x=>`<tr><td>${safe(x.name)}</td><td>${x.qty} ${safe(x.unit)}</td><td>${money(x.price)}</td><td><button class="btn danger small" onclick="del('stock','${x.id}')">Sil</button></td></tr>`).join("")}</table></div>`:'<div class="empty">Anbar boşdur.</div>';
+ recipeList.innerHTML=Object.keys(db.recipes).length?Object.keys(db.recipes).map(pid=>{let p=db.products.find(x=>x.id===pid);return p?`<div class="menu-item"><span><b>${safe(p.name)}</b><small>${db.recipes[pid].map(x=>safe(x.name)+" "+x.amount+" "+safe(x.unit)).join(" · ")}<br>Maya dəyəri: ${money(cost(pid))}</small></span><button class="btn danger small" onclick="delRecipe('${pid}')">Sil</button></div>`:""}).join(""):'<div class="empty">Reseptura yoxdur.</div>';
+ employeeList.innerHTML=db.employees.length?db.employees.map(x=>`<div class="menu-item"><span><b>${safe(x.name)}</b><small>${safe(x.user)} · ${safe(x.role)}</small></span><button class="btn danger small" onclick="del('employees','${x.id}')">Sil</button></div>`).join(""):'<div class="empty">İşçi yoxdur.</div>';
+ expenseList.innerHTML=db.expenses.length?db.expenses.map(x=>`<div class="menu-item"><span>${safe(x.name)}<small>${safe(x.date)}</small></span><b>${money(x.amount)}</b><button class="btn danger small" onclick="del('expenses','${x.id}')">Sil</button></div>`).join(""):'<div class="empty">Xərc yoxdur.</div>';
+ historyList.innerHTML=db.sales.length?`<div class="table-wrap"><table><tr><th>Tarix</th><th>Məhsullar</th><th>Ödəniş</th><th>Məbləğ</th></tr>${db.sales.map(x=>`<tr><td>${safe(x.date)}</td><td>${x.items.map(i=>safe(i.name)+" × "+i.qty).join(", ")}</td><td>${safe(x.payment)}</td><td>${money(x.total)}</td></tr>`).join("")}</table></div>`:'<div class="empty">Satış yoxdur.</div>';
+ let total=db.sales.reduce((s,x)=>s+x.total,0),expenses=db.expenses.reduce((s,x)=>s+x.amount,0);
+ dSales.textContent=money(total);dCount.textContent=db.sales.length;dProducts.textContent=db.products.length;dStock.textContent=db.stock.length;
+ rSales.textContent=money(total);rExpenses.textContent=money(expenses);rBalance.textContent=money(total-expenses);
+ recentSales.innerHTML=db.sales.length?db.sales.slice(0,5).map(x=>`<div class="menu-item"><span>${safe(x.date)}</span><b>${money(x.total)}</b></div>`).join(""):"Hələ satış yoxdur.";
+ renderDraft();
+}
+render();
+</script>
+</body>
+</html>
