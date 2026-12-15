@@ -4,414 +4,439 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
-<title>Noriya Management</title>
+<title>NORIYA Management</title>
 <style>
-:root{--bg:#101010;--panel:#1c1c1c;--gold:#d7b568;--line:#403722;--muted:#aaa}
+:root{
+ --bg:#10110f;--panel:#191a17;--panel2:#20211d;
+ --gold:#c9a96e;--gold2:#e5d1a5;--cream:#eee9df;
+ --muted:#99988f;--line:#34352f;--red:#bd625c;
+ --green:#82a78b;--radius:17px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;background:#181818;border-bottom:1px solid var(--line)}
-.logo{font-size:29px;font-weight:900;letter-spacing:5px;color:var(--gold)}
-header small{color:#aaa}
-.app{max-width:1100px;margin:auto;padding:15px}
-.layout{display:grid;grid-template-columns:210px 1fr;gap:16px}
-nav{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px;height:max-content}
-nav button{width:100%;display:block;text-align:left;background:transparent;color:#ddd;border:0;padding:13px;border-radius:9px;margin:2px 0}
-nav button.active{background:#302819;color:var(--gold)}
-.mobile{display:none;overflow-x:auto;gap:6px;margin-bottom:14px}
-.mobile button{white-space:nowrap;background:#242424;color:#ddd;border:1px solid var(--line);padding:11px;border-radius:9px}
-.mobile button.active{color:var(--gold);border-color:var(--gold)}
-h1{color:var(--gold);font-size:25px}
-h2{font-size:18px;color:var(--gold)}
-.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.statlabel{font-size:13px;color:var(--muted)}
-.statvalue{font-size:25px;font-weight:bold;color:var(--gold);margin-top:9px}
-button{cursor:pointer;font-weight:bold}
-.btn{background:#302819;color:var(--gold);border:1px solid var(--line);border-radius:9px;padding:11px;margin:3px}
-.primary{background:var(--gold);color:#17130a;border:0}
-.danger{color:#ff7777}
-input,select{width:100%;padding:12px;background:#111;color:white;border:1px solid #51452e;border-radius:8px;margin:6px 0 13px}
-label{font-size:13px;color:#bbb}
-.productgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.product{background:#282319;border:1px solid #59492b;color:white;padding:13px;border-radius:10px;text-align:left;min-height:70px}
-.product strong{display:block;color:var(--gold);margin-top:7px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #38332b}
-.total{font-size:24px;color:var(--gold);font-weight:bold}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #38332b}
-th{color:var(--gold)}
-.hidden{display:none!important}
-.note{font-size:12px;color:#aaa;line-height:1.6}
-.actions{display:flex;flex-wrap:wrap;gap:5px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.productgrid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:699px){.layout{display:block}.sidebar{display:none}.mobile{display:flex}.app{padding:11px}}
+body{margin:0;background:var(--bg);color:var(--cream);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#151612;border-right:1px solid var(--line);
+ padding:25px 15px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}
+.logo{padding:10px 12px 27px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.logo-mark{font-family:Georgia,serif;font-size:29px;letter-spacing:5px;color:var(--gold2)}
+.logo small{display:block;color:var(--muted);letter-spacing:3px;font-size:9px;margin-top:7px}
+.nav-label{font-size:9px;letter-spacing:2px;color:#77786f;padding:12px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;
+ margin:3px 0;border:0;border-radius:11px;background:transparent;color:#b9b8ae;
+ text-align:left;font-size:13px}
+.nav button.active,.nav button:hover{background:#29271f;color:var(--gold2)}
+.nav button span:first-child{width:22px;text-align:center;font-size:17px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 34px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.top small{color:var(--muted)}
+.top-right{display:flex;align-items:center;gap:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#383124;
+ display:grid;place-items:center;color:var(--gold2)}
+h1{font-size:25px;font-weight:500;margin:0 0 7px}
+h2{font-size:17px;font-weight:500;margin:0 0 18px}
+.muted{color:var(--muted);font-size:12px}
+.gold{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#20211d,#191a17);
+ border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat-value{font-size:26px;margin:12px 0 5px;color:var(--gold2)}
+.stat-icon{float:right;font-size:21px;color:var(--gold)}
+.section{margin-top:27px}
+.panel{background:var(--panel);border:1px solid var(--line);
+ border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn{border:1px solid var(--line);background:#282923;color:var(--cream);
+ padding:10px 15px;border-radius:10px;font-size:12px}
+.btn.goldbtn{background:var(--gold);color:#171711;border-color:var(--gold);font-weight:650}
+.btn.danger{color:#e39b94;border-color:#69403b}
+.btn:active{transform:scale(.98)}
+input,select,textarea{background:#11120f;color:var(--cream);
+ border:1px solid #414139;border-radius:9px;padding:11px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.field{min-width:140px;flex:1}
+.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 7px}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:500;padding:12px 9px;
+ border-bottom:1px solid var(--line)}
+td{padding:13px 9px;border-bottom:1px solid #2b2c26}
+tr:last-child td{border:0}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#343025;color:var(--gold2);font-size:10px}
+.tag.green{background:#25352a;color:#9bc7a5}
+.tag.red{background:#3c2927;color:#e29a91}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.page{display:none}.page.active{display:block}
+.bottomnav{display:none}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:radial-gradient(ellipse at 50% 30%,#30291c 0%,#10110f 60%)}
+.loginbox{width:min(390px,100%);padding:35px;background:#191a17;
+ border:1px solid #51452f;border-radius:22px;text-align:center}
+.loginbox .logo-mark{font-size:37px;margin-bottom:5px}
+.loginbox input{margin:7px 0}
+.loginbox button{width:100%;margin-top:12px}
+.recipe-line{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:8px 0}
+.hide{display:none!important}
+@media(max-width:900px){
+ .sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:23px 18px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+ .sidebar{display:none}.main{margin:0;width:100%;padding:20px 14px 95px}
+ .top{margin-bottom:23px}.top small{font-size:10px}
+ .grid{gap:9px}.card{padding:14px}.stat-value{font-size:21px}
+ .formgrid{grid-template-columns:1fr 1fr}
+ .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;
+ background:#171813;border-top:1px solid var(--line);z-index:10;
+ justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom))}
+ .bottomnav button{border:0;background:none;color:#aaa99f;font-size:9px;
+ display:flex;flex-direction:column;gap:4px;align-items:center}
+ .bottomnav button b{font-size:19px;font-weight:400}
+ .bottomnav button.active{color:var(--gold2)}
+ .recipe-line{grid-template-columns:1fr 1fr}
+ table{min-width:540px}.tablewrap{overflow:auto}
+}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">NORIYA</div>
- <div>MANAGEMENT · İDARƏETMƏ SİSTEMİ</div>
- <small>Biznes idarəetmə paneli · AZN</small>
-</header>
 
-<div class="app">
-<div class="mobile" id="mobileNav"></div>
-<div class="layout">
-<nav class="sidebar" id="sidebar"></nav>
-<main id="main"></main>
+<div id="login" class="login">
+ <div class="loginbox">
+  <div class="logo-mark">NORIYA</div>
+  <div class="muted" style="letter-spacing:4px;margin:8px 0 28px">MANAGEMENT SYSTEM</div>
+  <div class="field"><input id="loginUser" placeholder="İstifadəçi adı" value="admin"></div>
+  <div class="field"><input id="loginPass" type="password" placeholder="Şifrə"></div>
+  <button class="btn goldbtn" onclick="login()">SİSTEMƏ DAXİL OL</button>
+  <p class="muted" id="loginError"></p>
+ </div>
 </div>
+
+<div id="app" class="app hide">
+ <aside class="sidebar">
+  <div class="logo"><div class="logo-mark">NORIYA</div><small>MANAGEMENT</small></div>
+  <div class="nav">
+   <div class="nav-label">ƏSAS MENYU</div>
+   <button class="active" data-page="dashboard"><span>◈</span> İcmal paneli</button>
+   <button data-page="sales"><span>▣</span> Kassa və satış</button>
+   <button data-page="orders"><span>▤</span> Sifarişlər</button>
+   <div class="nav-label">MƏHSULLAR</div>
+   <button data-page="menu"><span>◉</span> Menyu idarəetməsi</button>
+   <button data-page="stock"><span>▦</span> Anbar</button>
+   <button data-page="recipes"><span>♨</span> Resept və maya dəyəri</button>
+   <div class="nav-label">İDARƏETMƏ</div>
+   <button data-page="employees"><span>♙</span> İşçilər</button>
+   <button data-page="expenses"><span>↗</span> Xərclər</button>
+   <button data-page="reports"><span>▥</span> Hesabatlar</button>
+   <button data-page="settings"><span>⚙</span> Parametrlər</button>
+  </div>
+  <div style="margin-top:28px;border-top:1px solid var(--line);padding:18px 10px">
+   <div id="sideUser" class="muted"></div>
+   <button class="btn" style="width:100%;margin-top:12px" onclick="logout()">Çıxış et ↗</button>
+  </div>
+ </aside>
+
+ <main class="main">
+  <header class="top">
+   <div><div class="muted">NORIYA / <span id="crumb">İCMAL</span></div>
+    <h1 id="pageTitle">İcmal paneli</h1><small id="today"></small></div>
+   <div class="top-right"><div class="avatar" id="topAvatar">N</div></div>
+  </header>
+
+  <section id="dashboard" class="page active">
+   <div class="grid">
+    <div class="card"><span class="stat-icon">₼</span><div class="stat-label">Bugünkü satış</div><div class="stat-value" id="todaySales">0.00</div><div class="muted">AZN</div></div>
+    <div class="card"><span class="stat-icon">▤</span><div class="stat-label">Satış sayı</div><div class="stat-value" id="todayCount">0</div><div class="muted">Bugünkü əməliyyat</div></div>
+    <div class="card"><span class="stat-icon">▦</span><div class="stat-label">Anbar məhsulları</div><div class="stat-value" id="stockCount">50</div><div class="muted">Məhsul çeşidi</div></div>
+    <div class="card"><span class="stat-icon">♙</span><div class="stat-label">İşçilər</div><div class="stat-value" id="employeeCount">0</div><div class="muted">Aktiv hesablar</div></div>
+   </div>
+   <div class="section panel">
+    <div class="between"><h2>Son satışlar</h2><button class="btn" onclick="showPage('sales')">Satışa keç →</button></div>
+    <div id="recentSales" class="empty">Hələ satış yoxdur.</div>
+   </div>
+   <div class="panel"><h2>Anbar xəbərdarlıqları</h2><div id="lowStock" class="muted">Məlumat yoxdur.</div></div>
+  </section>
+
+  <section id="employees" class="page">
+   <div class="panel">
+    <h2>Yeni işçi hesabı</h2>
+    <div class="formgrid">
+     <div class="field"><label>Ad və soyad</label><input id="empName" placeholder="İşçinin adı"></div>
+     <div class="field"><label>İstifadəçi adı</label><input id="empUser" placeholder="Məsələn: kassir1"></div>
+     <div class="field"><label>Şifrə</label><input id="empPass" placeholder="Şifrə"></div>
+     <div class="field"><label>Vəzifə</label><select id="empRole"><option value="cashier">Kassir</option><option value="chef">Aşpaz</option><option value="delivery">Çatdırılma</option><option value="manager">Menecer</option></select></div>
+    </div>
+    <button class="btn goldbtn" style="margin-top:15px" onclick="addEmployee()">+ İşçi yarat</button>
+   </div>
+   <div class="panel"><h2>İşçilər və giriş icazələri</h2><div class="tablewrap"><table><thead><tr><th>İşçi</th><th>İstifadəçi</th><th>Vəzifə</th><th>Status</th><th>Əməliyyat</th></tr></thead><tbody id="employeeRows"></tbody></table></div></div>
+  </section>
+
+  <section id="stock" class="page">
+   <div class="panel">
+    <h2>Anbara məhsul əlavə et</h2>
+    <div class="formgrid">
+     <div class="field"><label>Məhsul</label><select id="stockName"></select></div>
+     <div class="field"><label>Miqdar</label><input id="stockQty" type="number" step="0.001" placeholder="Miqdar"></div>
+     <div class="field"><label>Vahid</label><select id="stockUnit"><option>q</option><option>kq</option><option>ml</option><option>l</option><option>ədəd</option></select></div>
+     <div class="field"><label>Alış qiyməti (AZN)</label><input id="stockPrice" type="number" step="0.01" placeholder="Ümumi qiymət"></div>
+     <div class="field"><label>Minimum qalıq</label><input id="stockMin" type="number" placeholder="Minimum"></div>
+    </div>
+    <button class="btn goldbtn" style="margin-top:15px" onclick="addStock()">Anbara əlavə et</button>
+   </div>
+   <div class="panel"><div class="between"><h2>Anbar qalığı</h2><span class="muted">50 hazır məhsul</span></div>
+    <div class="tablewrap"><table><thead><tr><th>Məhsul</th><th>Qalıq</th><th>Vahid</th><th>Alış dəyəri</th><th>Status</th></tr></thead><tbody id="stockRows"></tbody></table></div>
+   </div>
+  </section>
+
+  <section id="menu" class="page">
+   <div class="panel"><h2>Menyuya məhsul əlavə et</h2>
+    <div class="formgrid">
+     <div class="field"><label>Məhsul adı</label><input id="menuName" placeholder="Məsələn: Philadelphia"></div>
+     <div class="field"><label>Kateqoriya</label><select id="menuCategory"><option>MAKI</option><option>CLASSIC</option><option>HOT</option><option>BAKED</option><option>SET</option><option>DİGƏR</option></select></div>
+     <div class="field"><label>Satış qiyməti (AZN)</label><input id="menuPrice" type="number" step=".01" placeholder="9.99"></div>
+    </div>
+    <button class="btn goldbtn" style="margin-top:15px" onclick="addMenu()">Məhsulu yarat</button>
+   </div>
+   <div class="panel"><h2>Menyu məhsulları</h2><div class="tablewrap"><table><thead><tr><th>Məhsul</th><th>Kateqoriya</th><th>Qiymət</th><th>Resept</th></tr></thead><tbody id="menuRows"></tbody></table></div></div>
+  </section>
+
+  <section id="recipes" class="page">
+   <div class="panel"><h2>Resept tərtib et</h2>
+    <div class="field"><label>Menyu məhsulu</label><select id="recipeProduct"></select></div>
+    <div class="between" style="margin:18px 0 8px"><span class="muted">Tərkib və istifadə miqdarı</span><button class="btn" onclick="addRecipeLine()">+ Tərkib əlavə et</button></div>
+    <div id="recipeLines"></div>
+    <button class="btn goldbtn" style="margin-top:14px" onclick="saveRecipe()">Resepti yadda saxla</button>
+   </div>
+   <div class="panel"><h2>Hazır reseptlər</h2><div id="recipeList" class="muted"></div></div>
+  </section>
+
+  <section id="sales" class="page">
+   <div class="panel"><h2>Yeni satış</h2>
+    <div class="formgrid">
+     <div class="field"><label>Məhsul</label><select id="saleProduct"></select></div>
+     <div class="field"><label>Miqdar</label><input id="saleQty" type="number" min="1" value="1"></div>
+    </div>
+    <button class="btn goldbtn" style="margin-top:13px" onclick="addToCart()">Səbətə əlavə et</button>
+   </div>
+   <div class="panel"><h2>Səbət</h2><div id="cartRows" class="muted">Səbət boşdur.</div>
+    <div class="between" style="margin-top:20px"><b>Yekun məbləğ</b><strong class="gold" id="cartTotal">0.00 AZN</strong></div>
+    <button class="btn goldbtn" style="margin-top:15px" onclick="checkout()">Satışı tamamla</button>
+   </div>
+  </section>
+
+  <section id="orders" class="page">
+   <div class="panel"><h2>Sifarişlər</h2><p class="muted">Bu müstəqil ilkin versiyada sifarişlər kassada yaradılan satışlardan formalaşır.</p><div id="orderRows"></div></div>
+  </section>
+
+  <section id="expenses" class="page">
+   <div class="panel"><h2>Xərc əlavə et</h2><div class="formgrid">
+    <div class="field"><label>Xərc adı</label><input id="expenseName" placeholder="Məsələn: Çatdırılma"></div>
+    <div class="field"><label>Məbləğ (AZN)</label><input id="expenseAmount" type="number" step=".01"></div>
+   </div><button class="btn goldbtn" style="margin-top:13px" onclick="addExpense()">Xərci yadda saxla</button></div>
+   <div class="panel"><h2>Xərclər</h2><div id="expenseRows"></div></div>
+  </section>
+
+  <section id="reports" class="page">
+   <div class="grid">
+    <div class="card"><div class="stat-label">Ümumi satış</div><div class="stat-value" id="reportSales">0.00</div><small class="muted">AZN</small></div>
+    <div class="card"><div class="stat-label">Ümumi xərclər</div><div class="stat-value" id="reportExpenses">0.00</div><small class="muted">AZN</small></div>
+    <div class="card"><div class="stat-label">Satış sayı</div><div class="stat-value" id="reportCount">0</div></div>
+    <div class="card"><div class="stat-label">Təxmini fərq</div><div class="stat-value" id="reportProfit">0.00</div><small class="muted">AZN</small></div>
+   </div>
+   <div class="panel section"><h2>Satış tarixçəsi</h2><div id="reportRows"></div></div>
+  </section>
+
+  <section id="settings" class="page">
+   <div class="panel"><h2>Sistem parametrləri</h2>
+    <p class="muted">NORIYA Management · AZN · Telefon və planşet</p>
+    <div class="row">
+     <button class="btn goldbtn" onclick="backup()">Ehtiyat nüsxəsi yüklə</button>
+     <label class="btn">Nüsxəni bərpa et <input type="file" accept=".json" onchange="restore(event)" hidden></label>
+    </div>
+    <p class="muted" style="margin-top:20px">Məlumatlar bu cihazın brauzerində saxlanılır. Brauzer məlumatlarını silmək məlumatların itirilməsinə səbəb ola bilər.</p>
+   </div>
+  </section>
+ </main>
 </div>
+
+<nav class="bottomnav" id="bottomnav">
+ <button class="active" data-page="dashboard"><b>◈</b>İcmal</button>
+ <button data-page="sales"><b>▣</b>Satış</button>
+ <button data-page="stock"><b>▦</b>Anbar</button>
+ <button data-page="recipes"><b>♨</b>Resept</button>
+ <button data-page="employees"><b>♙</b>İşçilər</button>
+</nav>
 
 <script>
-const PAGES=[
-'İdarə paneli','Kassa və satış','Anbar',
-'Məhsul qəbulu','Xərclər','Hesabatlar',
-'İşçilər','Məlumatların ehtiyat nüsxəsi'
+const INGREDIENTS=[
+"Düyü","Nori","Krem pendir","Krivetka","Krab çubuğu","Xiyar","Avokado",
+"Qızıl balıq","Tuna konservi","Toyuq filesi","Mozzarella","Çedar pendiri",
+"Un","Tempura unu","Su","Yumurta","Suxari","Panko","Bitki yağı","Küncüt",
+"Unagi sousu","Soya sousu","Teriyaki sousu","Spay si sousu","Mayonez",
+"Yapon mayonezi","Acılı mayonez","Wasabi","Zəncəfil","Düyü sirkəsi",
+"Şəkər","Duz","Qarğıdalı","Göbələk","Kartof","Sosiska","Ketchup",
+"Xardal","Barbekü sousu","Sarımsaq","Limon","Yaşıl soğan","Kahı",
+"Yerkökü","Bibər","Çuka","Bonito lopası","Susam yağı","Kokos südü","Digər"
 ];
-
-const MENU=[
-['Kappa Maki',4.99],
-['Avocado Maki',4.99],
-['Cheese Maki',4.99],
-['Surimi Maki',4.99],
-['Philadelphia',9.99],
-['California',7.99],
-['California Premium',9.99],
-['Ebi Tempura',9.99],
-['Chicken Roll',7.99],
-['Hot California',9.99],
-['Hot Ebi',9.99],
-['Hot Chicken',9.99],
-['Ebi Baked',7.99],
-['Krab Baked',7.99],
-['Sezar Roll',7.99],
-['Alaska Roll',9.99]
-];
-
-function load(key, fallback){
- try{
-  const v=localStorage.getItem(key);
-  return v?JSON.parse(v):fallback;
- }catch(e){return fallback}
+const ROLE={admin:"Admin",cashier:"Kassir",chef:"Aşpaz",delivery:"Çatdırılma",manager:"Menecer"};
+const DEFAULT={users:[{id:1,name:"Administrator",username:"admin",password:"123456",role:"admin",active:true}],
+ stock:INGREDIENTS.map((name,i)=>({id:i+1,name,qty:0,unit:"q",price:0,min:0})),
+ menu:[],recipes:{},sales:[],expenses:[]};
+let data=loadData(),current=null,cart=[];
+function loadData(){
+ try{let d=JSON.parse(localStorage.getItem("noriya_management"));if(d&&d.users&&d.stock)return d}catch(e){}
+ return structuredClone(DEFAULT);
 }
-
-let data={
- sales:load('nor_sales',[]),
- stock:load('nor_stock',[]),
- expenses:load('nor_expenses',[]),
- staff:load('nor_staff',[])
-};
-let cart=[];
-let current='İdarə paneli';
-
-function money(n){
- return Number(n||0).toFixed(2)+' AZN';
+function save(){localStorage.setItem("noriya_management",JSON.stringify(data));render()}
+function money(v){return Number(v||0).toFixed(2)+" AZN"}
+function el(id){return document.getElementById(id)}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function login(){
+ let u=el("loginUser").value.trim(),p=el("loginPass").value;
+ let user=data.users.find(x=>x.username===u&&x.password===p&&x.active);
+ if(!user){el("loginError").textContent="İstifadəçi adı və ya şifrə yanlışdır.";return}
+ current=user;el("login").classList.add("hide");el("app").classList.remove("hide");
+ el("sideUser").textContent=user.name+" · "+ROLE[user.role];el("topAvatar").textContent=user.name[0].toUpperCase();
+ applyPermissions();showPage("dashboard");render();
 }
-function save(){
- localStorage.setItem('nor_sales',JSON.stringify(data.sales));
- localStorage.setItem('nor_stock',JSON.stringify(data.stock));
- localStorage.setItem('nor_expenses',JSON.stringify(data.expenses));
- localStorage.setItem('nor_staff',JSON.stringify(data.staff));
-}
-function totalSales(){
- return data.sales.reduce((s,x)=>s+x.total,0);
-}
-function totalExpenses(){
- return data.expenses.reduce((s,x)=>s+x.amount,0);
-}
-function nav(){
- ['sidebar','mobileNav'].forEach(id=>{
-  document.getElementById(id).innerHTML=PAGES.map(p=>
-   `<button class="${p===current?'active':''}" onclick="go('${p}')">${p}</button>`
-  ).join('');
+function logout(){current=null;cart=[];el("app").classList.add("hide");el("login").classList.remove("hide");el("loginPass").value=""}
+function applyPermissions(){
+ document.querySelectorAll("[data-page]").forEach(b=>{
+ let page=b.dataset.page,role=current.role;
+ let allowed=role==="admin"||role==="manager"||
+ (role==="cashier"&&["dashboard","sales","orders"].includes(page))||
+ (role==="chef"&&["dashboard","orders","recipes"].includes(page))||
+ (role==="delivery"&&["dashboard","orders"].includes(page));
+ b.classList.toggle("hide",!allowed);
  });
 }
-function go(p){
- current=p;
- render();
+const TITLES={dashboard:"İcmal paneli",sales:"Kassa və satış",orders:"Sifarişlər",menu:"Menyu idarəetməsi",stock:"Anbar",recipes:"Resept və maya dəyəri",employees:"İşçilər",expenses:"Xərclər",reports:"Hesabatlar",settings:"Parametrlər"};
+function showPage(page){
+ if(!current)return;
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ el(page).classList.add("active");
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ el("pageTitle").textContent=TITLES[page];el("crumb").textContent=TITLES[page].toUpperCase();
 }
-function page(title,desc,content){
- return `<h1>${title}</h1><p class="note">${desc}</p>${content}`;
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function addEmployee(){
+ if(current.role!=="admin")return alert("Bu əməliyyat yalnız admin üçündür.");
+ let name=el("empName").value.trim(),username=el("empUser").value.trim(),password=el("empPass").value,role=el("empRole").value;
+ if(!name||!username||!password)return alert("Bütün xanaları doldurun.");
+ if(data.users.some(x=>x.username===username))return alert("Bu istifadəçi adı artıq mövcuddur.");
+ data.users.push({id:Date.now(),name,username,password,role,active:true});
+ ["empName","empUser","empPass"].forEach(id=>el(id).value="");save();
 }
-function addProduct(name,price){
- let found=cart.find(x=>x.name===name);
- if(found)found.qty++;
- else cart.push({name,price,qty:1});
- render();
+function toggleEmployee(id){
+ if(current.role!=="admin")return;
+ let u=data.users.find(x=>x.id===id);if(!u||u.role==="admin")return;
+ u.active=!u.active;save();
 }
-function manualProduct(){
- const name=document.getElementById('manualName').value.trim();
- const price=Number(document.getElementById('manualPrice').value);
- if(!name||price<=0)return alert('Məhsulun adını və qiymətini düzgün daxil et.');
- addProduct(name,price);
+function employeeRows(){
+ el("employeeRows").innerHTML=data.users.map(u=>`<tr><td>${safe(u.name)}</td><td>${safe(u.username)}</td><td>${ROLE[u.role]}</td><td><span class="tag ${u.active?"green":"red"}">${u.active?"Aktiv":"Deaktiv"}</span></td><td>${u.role==="admin"?"—":`<button class="btn" onclick="toggleEmployee(${u.id})">${u.active?"Deaktiv et":"Aktiv et"}</button>`}</td></tr>`).join("");
 }
-function qtyChange(i,amount){
- cart[i].qty+=amount;
- if(cart[i].qty<=0)cart.splice(i,1);
- render();
+function addStock(){
+ let s=data.stock.find(x=>x.id===Number(el("stockName").value));
+ let qty=Number(el("stockQty").value),unit=el("stockUnit").value,price=Number(el("stockPrice").value),min=Number(el("stockMin").value||0);
+ if(!s||qty<=0)return alert("Məhsul və düzgün miqdar seçin.");
+ if(s.qty>0&&s.unit!==unit&&!((s.unit==="q"&&unit==="kq")||(s.unit==="kq"&&unit==="q")||(s.unit==="ml"&&unit==="l")||(s.unit==="l"&&unit==="ml")))return alert("Vahid uyğun deyil.");
+ let add=qty;
+ if(s.unit==="q"&&unit==="kq"||s.unit==="ml"&&unit==="l")add*=1000;
+ if(s.unit==="kq"&&unit==="q"||s.unit==="l"&&unit==="ml")add/=1000;
+ s.qty+=add;s.unit=s.unit||unit;s.price=price;s.min=min;
+ el("stockQty").value="";el("stockPrice").value="";save();
 }
-function finishSale(){
- if(!cart.length)return alert('Səbət boşdur.');
- const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
- const payment=document.getElementById('payment').value;
- data.sales.push({
-  items:cart.map(x=>({...x})),
-  total:total,
-  payment:payment,
-  date:new Date().toISOString()
- });
- cart=[];
- save();
- render();
- alert('Satış uğurla qeydə alındı.');
+function addMenu(){
+ let name=el("menuName").value.trim(),price=Number(el("menuPrice").value);
+ if(!name||price<=0)return alert("Məhsul adı və qiyməti daxil edin.");
+ data.menu.push({id:Date.now(),name,category:el("menuCategory").value,price});
+ el("menuName").value="";el("menuPrice").value="";save();
 }
-function addStock(e){
- e.preventDefault();
- const name=document.getElementById('stockName').value.trim();
- const qty=Number(document.getElementById('stockQty').value);
- const unit=document.getElementById('stockUnit').value;
- if(!name||qty<=0)return alert('Məlumatları yoxla.');
- let old=data.stock.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.unit===unit);
- if(old)old.qty+=qty;
- else data.stock.push({name,qty,unit});
- save();
- render();
+function addRecipeLine(){
+ let row=document.createElement("div");row.className="recipe-line";
+ row.innerHTML=`<select class="ingredient">${data.stock.map(s=>`<option value="${s.id}">${safe(s.name)}</option>`).join("")}</select><input class="amount" type="number" min=".001" step=".001" placeholder="Qram/ml/ədəd"><select class="recipeUnit"><option>q</option><option>ml</option><option>ədəd</option></select><button class="btn danger" onclick="this.parentElement.remove()">×</button>`;
+ el("recipeLines").appendChild(row);
 }
-function addExpense(e){
- e.preventDefault();
- const name=document.getElementById('expenseName').value.trim();
- const amount=Number(document.getElementById('expenseAmount').value);
- if(!name||amount<=0)return alert('Xərc məlumatlarını düzgün daxil et.');
- data.expenses.push({name,amount,date:new Date().toISOString()});
- save();
- render();
+function saveRecipe(){
+ let product=Number(el("recipeProduct").value);
+ if(!product)return alert("Əvvəl menyu məhsulu yaradın.");
+ let lines=[...document.querySelectorAll(".recipe-line")].map(r=>({ingredient:Number(r.querySelector(".ingredient").value),amount:Number(r.querySelector(".amount").value),unit:r.querySelector(".recipeUnit").value})).filter(x=>x.amount>0);
+ if(!lines.length)return alert("Reseptə tərkib əlavə edin.");
+ data.recipes[product]=lines;save();alert("Resept yadda saxlanıldı.");
 }
-function addStaff(e){
- e.preventDefault();
- const name=document.getElementById('employeeName').value.trim();
- const role=document.getElementById('employeeRole').value;
- if(!name)return;
- data.staff.push({name,role});
- save();
- render();
+function addToCart(){
+ let id=Number(el("saleProduct").value),qty=Math.floor(Number(el("saleQty").value));
+ let p=data.menu.find(x=>x.id===id);if(!p||qty<1)return alert("Məhsul və miqdar seçin.");
+ let old=cart.find(x=>x.id===id);if(old)old.qty+=qty;else cart.push({id,qty});
+ el("saleQty").value=1;renderCart();
 }
-function removeStock(i){
- if(!confirm('Bu məhsulu silmək istəyirsən?'))return;
- data.stock.splice(i,1);
- save();render();
+function renderCart(){
+ el("cartRows").innerHTML=cart.length?cart.map(x=>{let p=data.menu.find(y=>y.id===x.id);return `<div class="between" style="padding:8px 0"><span>${safe(p?.name)} × ${x.qty}</span><span>${money((p?.price||0)*x.qty)} <button class="btn danger" onclick="removeCart(${x.id})">×</button></span></div>`}).join(""):"Səbət boşdur.";
+ el("cartTotal").textContent=money(cart.reduce((a,x)=>a+(data.menu.find(p=>p.id===x.id)?.price||0)*x.qty,0));
 }
-function removeStaff(i){
- if(!confirm('İşçini siyahıdan silmək istəyirsən?'))return;
- data.staff.splice(i,1);
- save();render();
+function removeCart(id){cart=cart.filter(x=>x.id!==id);renderCart()}
+function baseAmount(q,unit){return unit==="kq"||unit==="l"?q*1000:q}
+function compatible(stockUnit,recipeUnit){
+ return stockUnit===recipeUnit||(stockUnit==="kq"&&recipeUnit==="q")||(stockUnit==="q"&&recipeUnit==="kq")||(stockUnit==="l"&&recipeUnit==="ml")||(stockUnit==="ml"&&recipeUnit==="l");
+}
+function checkout(){
+ if(!cart.length)return alert("Səbət boşdur.");
+ let needs={};
+ for(let item of cart){
+  let recipe=data.recipes[item.id];if(!recipe)return alert("Resept yoxdur: "+data.menu.find(p=>p.id===item.id).name);
+  for(let line of recipe){
+   let s=data.stock.find(x=>x.id===line.ingredient);if(!s)return alert("Anbar məhsulu tapılmadı.");
+   if(!compatible(s.unit,line.unit))return alert("Vahid uyğunsuzluğu: "+s.name);
+   let amount=baseAmount(line.amount,line.unit)*item.qty;
+   needs[s.id]=(needs[s.id]||0)+amount;
+  }
+ }
+ for(let id in needs){let s=data.stock.find(x=>x.id===Number(id));if(s.qty<needs[id])return alert("Anbarda kifayət qədər məhsul yoxdur: "+s.name+" (Qalıq: "+s.qty+" "+s.unit+")")}
+ for(let id in needs)data.stock.find(x=>x.id===Number(id)).qty-=needs[id];
+ let total=cart.reduce((a,x)=>a+data.menu.find(p=>p.id===x.id).price*x.qty,0);
+ data.sales.unshift({id:Date.now(),date:new Date().toISOString(),items:cart.map(x=>({...x})),total,by:current.name});
+ cart=[];save();renderCart();alert("Satış tamamlandı. Anbar qalığı yeniləndi.");
+}
+function addExpense(){
+ let name=el("expenseName").value.trim(),amount=Number(el("expenseAmount").value);
+ if(!name||amount<=0)return alert("Xərc məlumatlarını daxil edin.");
+ data.expenses.unshift({name,amount,date:new Date().toISOString()});
+ el("expenseName").value="";el("expenseAmount").value="";save();
 }
 function backup(){
- const file=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(file);
- const a=document.createElement('a');
- a.href=url;a.download='noriya-backup.json';a.click();
- URL.revokeObjectURL(url);
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="noriya-backup.json";a.click();URL.revokeObjectURL(a.href);
 }
-function restoreFile(e){
- const file=e.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const x=JSON.parse(reader.result);
-   if(!Array.isArray(x.sales)||!Array.isArray(x.stock)||
-      !Array.isArray(x.expenses)||!Array.isArray(x.staff))
-      throw new Error('Yanlış fayl');
-   data=x;save();render();
-   alert('Ehtiyat nüsxəsi bərpa edildi.');
-  }catch(err){alert('Fayl düzgün deyil.')}
- };
- reader.readAsText(file);
+function restore(e){
+ let file=e.target.files[0];if(!file)return;
+ let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.users||!d.stock||!d.menu)throw Error();data=d;save();alert("Nüsxə bərpa edildi.")}catch(err){alert("Fayl düzgün deyil.")}};r.readAsText(file);
 }
 function render(){
- nav();
- const sales=totalSales();
- const expenses=totalExpenses();
- let html='';
-
- if(current==='İdarə paneli'){
- html=page('İdarə paneli','Noriya Sushi & Rolls · Gündəlik göstəricilər',`
- <div class="stats">
-  <div class="card"><div class="statlabel">Ümumi satış</div><div class="statvalue">${money(sales)}</div></div>
-  <div class="card"><div class="statlabel">Satış sayı</div><div class="statvalue">${data.sales.length}</div></div>
-  <div class="card"><div class="statlabel">Anbar məhsulları</div><div class="statvalue">${data.stock.length}</div></div>
-  <div class="card"><div class="statlabel">Xərclər</div><div class="statvalue">${money(expenses)}</div></div>
- </div>
- <div class="panel">
- <h2>Sürətli əməliyyatlar</h2>
- <button class="btn primary" onclick="go('Kassa və satış')">Yeni satış</button>
- <button class="btn" onclick="go('Məhsul qəbulu')">Anbara məhsul əlavə et</button>
- </div>
- <div class="panel">
- <h2>Son satışlar</h2>
- ${data.sales.slice(-5).reverse().map(x=>
- `<div class="row"><span>${new Date(x.date).toLocaleString('az-AZ')}</span><b>${money(x.total)}</b></div>`
- ).join('')||'Hələ satış yoxdur.'}
- </div>
- `);
- }
-
- if(current==='Kassa və satış'){
- const sum=cart.reduce((s,x)=>s+x.price*x.qty,0);
- html=page('Kassa və satış','Hazır menyudan və ya əl ilə məhsul əlavə et',`
- <div class="panel">
- <h2>Hazır menyu</h2>
- <div class="productgrid">
- ${MENU.map(x=>`<button class="product" onclick="addProduct('${x[0]}',${x[1]})">${x[0]}<strong>${money(x[1])}</strong></button>`).join('')}
- </div>
- </div>
- <div class="panel">
- <h2>Əl ilə məhsul əlavə et</h2>
- <label>Məhsulun adı</label>
- <input id="manualName" placeholder="Məs: Xüsusi set">
- <label>Qiymət (AZN)</label>
- <input id="manualPrice" type="number" step="0.01" placeholder="0.00">
- <button class="btn" onclick="manualProduct()">Səbətə əlavə et</button>
- </div>
- <div class="panel">
- <h2>Sifariş səbəti</h2>
- ${cart.map((x,i)=>`
- <div class="row">
- <span>${x.name}<br><small>${money(x.price)}</small></span>
- <span>
- <button class="btn" onclick="qtyChange(${i},-1)">−</button>
- ${x.qty}
- <button class="btn" onclick="qtyChange(${i},1)">+</button>
- </span>
- <b>${money(x.price*x.qty)}</b>
- </div>`).join('')||'Səbət boşdur.'}
- <p>Yekun: <span class="total">${money(sum)}</span></p>
- <label>Ödəniş növü</label>
- <select id="payment"><option>Nağd</option><option>Bank kartı</option><option>Köçürmə</option></select>
- <button class="btn primary" style="width:100%" onclick="finishSale()">Satışı tamamla</button>
- </div>
- `);
- }
-
- if(current==='Anbar'){
- html=page('Anbar','Mövcud məhsul qalıqları',`
- <div class="panel">
- <table>
- <tr><th>Məhsul</th><th>Miqdar</th><th>Vahid</th><th></th></tr>
- ${data.stock.map((x,i)=>`
- <tr><td>${x.name}</td><td>${x.qty}</td><td>${x.unit}</td>
- <td><button class="btn danger" onclick="removeStock(${i})">Sil</button></td></tr>
- `).join('')||'<tr><td colspan="4">Anbarda məhsul yoxdur.</td></tr>'}
- </table>
- <button class="btn primary" onclick="go('Məhsul qəbulu')">+ Məhsul qəbulu</button>
- </div>
- `);
- }
-
- if(current==='Məhsul qəbulu'){
- html=page('Məhsul qəbulu','Yeni məhsul və miqdar qeydiyyatı',`
- <div class="panel">
- <form onsubmit="addStock(event)">
- <label>Məhsulun adı</label><input id="stockName" required>
- <label>Miqdar</label><input id="stockQty" type="number" step="0.001" min="0.001" required>
- <label>Ölçü vahidi</label>
- <select id="stockUnit">
- <option>qram</option><option>kq</option><option>ədəd</option>
- <option>litr</option><option>ml</option><option>paket</option>
- </select>
- <button class="btn primary">Anbara əlavə et</button>
- </form>
- </div>
- `);
- }
-
- if(current==='Xərclər'){
- html=page('Xərclər','Gündəlik biznes xərcləri',`
- <div class="panel">
- <form onsubmit="addExpense(event)">
- <label>Xərcin adı</label><input id="expenseName" placeholder="Məs: Məhsul alışları" required>
- <label>Məbləğ (AZN)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" required>
- <button class="btn primary">Xərci yadda saxla</button>
- </form>
- </div>
- <div class="panel">
- <h2>Xərc siyahısı</h2>
- ${data.expenses.slice().reverse().map(x=>
- `<div class="row"><span>${x.name}</span><b>${money(x.amount)}</b></div>`
- ).join('')||'Xərc qeydə alınmayıb.'}
- </div>
- `);
- }
-
- if(current==='Hesabatlar'){
- const today=new Date().toDateString();
- const daily=data.sales.filter(x=>new Date(x.date).toDateString()===today);
- const dailyTotal=daily.reduce((s,x)=>s+x.total,0);
- html=page('Hesabatlar','Satış və maliyyə göstəriciləri',`
- <div class="stats">
- <div class="card"><div class="statlabel">Ümumi satış</div><div class="statvalue">${money(sales)}</div></div>
- <div class="card"><div class="statlabel">Ümumi xərclər</div><div class="statvalue">${money(expenses)}</div></div>
- <div class="card"><div class="statlabel">Satış sayı</div><div class="statvalue">${data.sales.length}</div></div>
- <div class="card"><div class="statlabel">Bugünkü satış</div><div class="statvalue">${money(dailyTotal)}</div></div>
- </div>
- <div class="panel">
- <h2>Ümumi fərq</h2>
- <div class="total">${money(sales-expenses)}</div>
- <p class="note">Bu göstərici satışdan qeydə alınmış xərclərin çıxılması ilə hesablanır; xalis mənfəət deyil.</p>
- </div>
- <div class="panel">
- <h2>Satış tarixçəsi</h2>
- ${data.sales.slice().reverse().map(x=>`
- <div class="row"><span>${new Date(x.date).toLocaleString('az-AZ')}<br><small>${x.payment}</small></span><b>${money(x.total)}</b></div>
- `).join('')||'Satış yoxdur.'}
- </div>
- `);
- }
-
- if(current==='İşçilər'){
- html=page('İşçilər','İşçi siyahısı və vəzifələr',`
- <div class="panel">
- <form onsubmit="addStaff(event)">
- <label>İşçinin adı</label><input id="employeeName" required>
- <label>Vəzifə</label>
- <select id="employeeRole">
- <option>Kassir</option><option>Mətbəx işçisi</option>
- <option>Anbardar</option><option>Kuryer</option><option>Menecer</option>
- </select>
- <button class="btn primary">İşçi əlavə et</button>
- </form>
- </div>
- <div class="panel">
- <h2>İşçilərin siyahısı</h2>
- ${data.staff.map((x,i)=>`
- <div class="row"><span>${x.name}<br><small>${x.role}</small></span>
- <button class="btn danger" onclick="removeStaff(${i})">Sil</button></div>
- `).join('')||'İşçi əlavə edilməyib.'}
- <p class="note">Bu mərhələdə siyahı yaradılır. Şəxsi giriş və səlahiyyətlər hələ aktiv deyil.</p>
- </div>
- `);
- }
-
- if(current==='Məlumatların ehtiyat nüsxəsi'){
- html=page('Ehtiyat nüsxəsi','Məlumatlarını saxla və bərpa et',`
- <div class="panel">
- <h2>Yedəkləmə</h2>
- <p class="note">Satış, anbar, xərclər və işçi siyahısını JSON faylı kimi cihazına saxla.</p>
- <button class="btn primary" onclick="backup()">Ehtiyat nüsxəsini yüklə</button>
- </div>
- <div class="panel">
- <h2>Bərpa</h2>
- <label>Əvvəlki ehtiyat faylını seç</label>
- <input type="file" accept=".json,application/json" onchange="restoreFile(event)">
- </div>
- `);
- }
-
- document.getElementById('main').innerHTML=html;
+ if(!current)return;
+ el("today").textContent=new Date().toLocaleDateString("az-AZ",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ el("stockName").innerHTML=data.stock.map(s=>`<option value="${s.id}">${safe(s.name)}</option>`).join("");
+ el("recipeProduct").innerHTML=data.menu.map(p=>`<option value="${p.id}">${safe(p.name)}</option>`).join("");
+ el("saleProduct").innerHTML=data.menu.map(p=>`<option value="${p.id}">${safe(p.name)} — ${money(p.price)}</option>`).join("");
+ el("stockRows").innerHTML=data.stock.map(s=>`<tr><td>${safe(s.name)}</td><td>${s.qty.toFixed(3)}</td><td>${s.unit}</td><td>${money(s.price)}</td><td><span class="tag ${s.qty<=s.min?"red":"green"}">${s.qty<=s.min?"Az qalıb":"Normal"}</span></td></tr>`).join("");
+ el("menuRows").innerHTML=data.menu.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.category)}</td><td>${money(p.price)}</td><td>${data.recipes[p.id]?"<span class='tag green'>Hazırdır</span>":"<span class='tag red'>Yoxdur</span>"}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">Menyuya məhsul əlavə edilməyib.</td></tr>`;
+ el("recipeList").innerHTML=data.menu.filter(p=>data.recipes[p.id]).map(p=>`<p><b>${safe(p.name)}</b> — ${data.recipes[p.id].map(l=>{let s=data.stock.find(x=>x.id===l.ingredient);return safe(s?.name)+" "+l.amount+" "+l.unit}).join(", ")}</p>`).join("")||"Hələ resept yoxdur.";
+ employeeRows();renderCart();
+ let today=new Date().toDateString(),todays=data.sales.filter(s=>new Date(s.date).toDateString()===today);
+ let sum=a=>a.reduce((v,x)=>v+x.total,0),total=sum(data.sales),expenses=data.expenses.reduce((v,x)=>v+x.amount,0);
+ el("todaySales").textContent=sum(todays).toFixed(2);el("todayCount").textContent=todays.length;
+ el("stockCount").textContent=data.stock.length;el("employeeCount").textContent=data.users.filter(x=>x.active&&x.role!=="admin").length;
+ el("recentSales").innerHTML=data.sales.slice(0,5).map(s=>`<p>${new Date(s.date).toLocaleString("az-AZ")} · ${safe(s.by)} · <b>${money(s.total)}</b></p>`).join("")||"Hələ satış yoxdur.";
+ let low=data.stock.filter(s=>s.qty<=s.min);el("lowStock").innerHTML=low.map(s=>`<p>${safe(s.name)} — ${s.qty} ${s.unit}</p>`).join("")||"Anbarda minimum qalıq xəbərdarlığı yoxdur.";
+ el("reportSales").textContent=total.toFixed(2);el("reportExpenses").textContent=expenses.toFixed(2);el("reportCount").textContent=data.sales.length;el("reportProfit").textContent=(total-expenses).toFixed(2);
+ el("reportRows").innerHTML=data.sales.map(s=>`<p>${new Date(s.date).toLocaleString("az-AZ")} · ${safe(s.by)} · ${money(s.total)}</p>`).join("")||"Satış yoxdur.";
+ el("orderRows").innerHTML=data.sales.map(s=>`<p><span class="tag green">Tamamlandı</span> #${s.id} · ${money(s.total)} · ${safe(s.by)}</p>`).join("")||"Sifariş yoxdur.";
+ el("expenseRows").innerHTML=data.expenses.map(x=>`<p>${safe(x.name)} · ${money(x.amount)} · ${new Date(x.date).toLocaleDateString("az-AZ")}</p>`).join("")||"Xərc yoxdur.";
 }
 render();
 </script>
 </body>
 </html>
-
