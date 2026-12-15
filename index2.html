@@ -1,1 +1,417 @@
 
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Noriya Management</title>
+<style>
+:root{--bg:#101010;--panel:#1c1c1c;--gold:#d7b568;--line:#403722;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#181818;border-bottom:1px solid var(--line)}
+.logo{font-size:29px;font-weight:900;letter-spacing:5px;color:var(--gold)}
+header small{color:#aaa}
+.app{max-width:1100px;margin:auto;padding:15px}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:16px}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px;height:max-content}
+nav button{width:100%;display:block;text-align:left;background:transparent;color:#ddd;border:0;padding:13px;border-radius:9px;margin:2px 0}
+nav button.active{background:#302819;color:var(--gold)}
+.mobile{display:none;overflow-x:auto;gap:6px;margin-bottom:14px}
+.mobile button{white-space:nowrap;background:#242424;color:#ddd;border:1px solid var(--line);padding:11px;border-radius:9px}
+.mobile button.active{color:var(--gold);border-color:var(--gold)}
+h1{color:var(--gold);font-size:25px}
+h2{font-size:18px;color:var(--gold)}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.statlabel{font-size:13px;color:var(--muted)}
+.statvalue{font-size:25px;font-weight:bold;color:var(--gold);margin-top:9px}
+button{cursor:pointer;font-weight:bold}
+.btn{background:#302819;color:var(--gold);border:1px solid var(--line);border-radius:9px;padding:11px;margin:3px}
+.primary{background:var(--gold);color:#17130a;border:0}
+.danger{color:#ff7777}
+input,select{width:100%;padding:12px;background:#111;color:white;border:1px solid #51452e;border-radius:8px;margin:6px 0 13px}
+label{font-size:13px;color:#bbb}
+.productgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.product{background:#282319;border:1px solid #59492b;color:white;padding:13px;border-radius:10px;text-align:left;min-height:70px}
+.product strong{display:block;color:var(--gold);margin-top:7px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #38332b}
+.total{font-size:24px;color:var(--gold);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #38332b}
+th{color:var(--gold)}
+.hidden{display:none!important}
+.note{font-size:12px;color:#aaa;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.productgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:699px){.layout{display:block}.sidebar{display:none}.mobile{display:flex}.app{padding:11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NORIYA</div>
+ <div>MANAGEMENT · İDARƏETMƏ SİSTEMİ</div>
+ <small>Biznes idarəetmə paneli · AZN</small>
+</header>
+
+<div class="app">
+<div class="mobile" id="mobileNav"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar"></nav>
+<main id="main"></main>
+</div>
+</div>
+
+<script>
+const PAGES=[
+'İdarə paneli','Kassa və satış','Anbar',
+'Məhsul qəbulu','Xərclər','Hesabatlar',
+'İşçilər','Məlumatların ehtiyat nüsxəsi'
+];
+
+const MENU=[
+['Kappa Maki',4.99],
+['Avocado Maki',4.99],
+['Cheese Maki',4.99],
+['Surimi Maki',4.99],
+['Philadelphia',9.99],
+['California',7.99],
+['California Premium',9.99],
+['Ebi Tempura',9.99],
+['Chicken Roll',7.99],
+['Hot California',9.99],
+['Hot Ebi',9.99],
+['Hot Chicken',9.99],
+['Ebi Baked',7.99],
+['Krab Baked',7.99],
+['Sezar Roll',7.99],
+['Alaska Roll',9.99]
+];
+
+function load(key, fallback){
+ try{
+  const v=localStorage.getItem(key);
+  return v?JSON.parse(v):fallback;
+ }catch(e){return fallback}
+}
+
+let data={
+ sales:load('nor_sales',[]),
+ stock:load('nor_stock',[]),
+ expenses:load('nor_expenses',[]),
+ staff:load('nor_staff',[])
+};
+let cart=[];
+let current='İdarə paneli';
+
+function money(n){
+ return Number(n||0).toFixed(2)+' AZN';
+}
+function save(){
+ localStorage.setItem('nor_sales',JSON.stringify(data.sales));
+ localStorage.setItem('nor_stock',JSON.stringify(data.stock));
+ localStorage.setItem('nor_expenses',JSON.stringify(data.expenses));
+ localStorage.setItem('nor_staff',JSON.stringify(data.staff));
+}
+function totalSales(){
+ return data.sales.reduce((s,x)=>s+x.total,0);
+}
+function totalExpenses(){
+ return data.expenses.reduce((s,x)=>s+x.amount,0);
+}
+function nav(){
+ ['sidebar','mobileNav'].forEach(id=>{
+  document.getElementById(id).innerHTML=PAGES.map(p=>
+   `<button class="${p===current?'active':''}" onclick="go('${p}')">${p}</button>`
+  ).join('');
+ });
+}
+function go(p){
+ current=p;
+ render();
+}
+function page(title,desc,content){
+ return `<h1>${title}</h1><p class="note">${desc}</p>${content}`;
+}
+function addProduct(name,price){
+ let found=cart.find(x=>x.name===name);
+ if(found)found.qty++;
+ else cart.push({name,price,qty:1});
+ render();
+}
+function manualProduct(){
+ const name=document.getElementById('manualName').value.trim();
+ const price=Number(document.getElementById('manualPrice').value);
+ if(!name||price<=0)return alert('Məhsulun adını və qiymətini düzgün daxil et.');
+ addProduct(name,price);
+}
+function qtyChange(i,amount){
+ cart[i].qty+=amount;
+ if(cart[i].qty<=0)cart.splice(i,1);
+ render();
+}
+function finishSale(){
+ if(!cart.length)return alert('Səbət boşdur.');
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const payment=document.getElementById('payment').value;
+ data.sales.push({
+  items:cart.map(x=>({...x})),
+  total:total,
+  payment:payment,
+  date:new Date().toISOString()
+ });
+ cart=[];
+ save();
+ render();
+ alert('Satış uğurla qeydə alındı.');
+}
+function addStock(e){
+ e.preventDefault();
+ const name=document.getElementById('stockName').value.trim();
+ const qty=Number(document.getElementById('stockQty').value);
+ const unit=document.getElementById('stockUnit').value;
+ if(!name||qty<=0)return alert('Məlumatları yoxla.');
+ let old=data.stock.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.unit===unit);
+ if(old)old.qty+=qty;
+ else data.stock.push({name,qty,unit});
+ save();
+ render();
+}
+function addExpense(e){
+ e.preventDefault();
+ const name=document.getElementById('expenseName').value.trim();
+ const amount=Number(document.getElementById('expenseAmount').value);
+ if(!name||amount<=0)return alert('Xərc məlumatlarını düzgün daxil et.');
+ data.expenses.push({name,amount,date:new Date().toISOString()});
+ save();
+ render();
+}
+function addStaff(e){
+ e.preventDefault();
+ const name=document.getElementById('employeeName').value.trim();
+ const role=document.getElementById('employeeRole').value;
+ if(!name)return;
+ data.staff.push({name,role});
+ save();
+ render();
+}
+function removeStock(i){
+ if(!confirm('Bu məhsulu silmək istəyirsən?'))return;
+ data.stock.splice(i,1);
+ save();render();
+}
+function removeStaff(i){
+ if(!confirm('İşçini siyahıdan silmək istəyirsən?'))return;
+ data.staff.splice(i,1);
+ save();render();
+}
+function backup(){
+ const file=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(file);
+ const a=document.createElement('a');
+ a.href=url;a.download='noriya-backup.json';a.click();
+ URL.revokeObjectURL(url);
+}
+function restoreFile(e){
+ const file=e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const x=JSON.parse(reader.result);
+   if(!Array.isArray(x.sales)||!Array.isArray(x.stock)||
+      !Array.isArray(x.expenses)||!Array.isArray(x.staff))
+      throw new Error('Yanlış fayl');
+   data=x;save();render();
+   alert('Ehtiyat nüsxəsi bərpa edildi.');
+  }catch(err){alert('Fayl düzgün deyil.')}
+ };
+ reader.readAsText(file);
+}
+function render(){
+ nav();
+ const sales=totalSales();
+ const expenses=totalExpenses();
+ let html='';
+
+ if(current==='İdarə paneli'){
+ html=page('İdarə paneli','Noriya Sushi & Rolls · Gündəlik göstəricilər',`
+ <div class="stats">
+  <div class="card"><div class="statlabel">Ümumi satış</div><div class="statvalue">${money(sales)}</div></div>
+  <div class="card"><div class="statlabel">Satış sayı</div><div class="statvalue">${data.sales.length}</div></div>
+  <div class="card"><div class="statlabel">Anbar məhsulları</div><div class="statvalue">${data.stock.length}</div></div>
+  <div class="card"><div class="statlabel">Xərclər</div><div class="statvalue">${money(expenses)}</div></div>
+ </div>
+ <div class="panel">
+ <h2>Sürətli əməliyyatlar</h2>
+ <button class="btn primary" onclick="go('Kassa və satış')">Yeni satış</button>
+ <button class="btn" onclick="go('Məhsul qəbulu')">Anbara məhsul əlavə et</button>
+ </div>
+ <div class="panel">
+ <h2>Son satışlar</h2>
+ ${data.sales.slice(-5).reverse().map(x=>
+ `<div class="row"><span>${new Date(x.date).toLocaleString('az-AZ')}</span><b>${money(x.total)}</b></div>`
+ ).join('')||'Hələ satış yoxdur.'}
+ </div>
+ `);
+ }
+
+ if(current==='Kassa və satış'){
+ const sum=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ html=page('Kassa və satış','Hazır menyudan və ya əl ilə məhsul əlavə et',`
+ <div class="panel">
+ <h2>Hazır menyu</h2>
+ <div class="productgrid">
+ ${MENU.map(x=>`<button class="product" onclick="addProduct('${x[0]}',${x[1]})">${x[0]}<strong>${money(x[1])}</strong></button>`).join('')}
+ </div>
+ </div>
+ <div class="panel">
+ <h2>Əl ilə məhsul əlavə et</h2>
+ <label>Məhsulun adı</label>
+ <input id="manualName" placeholder="Məs: Xüsusi set">
+ <label>Qiymət (AZN)</label>
+ <input id="manualPrice" type="number" step="0.01" placeholder="0.00">
+ <button class="btn" onclick="manualProduct()">Səbətə əlavə et</button>
+ </div>
+ <div class="panel">
+ <h2>Sifariş səbəti</h2>
+ ${cart.map((x,i)=>`
+ <div class="row">
+ <span>${x.name}<br><small>${money(x.price)}</small></span>
+ <span>
+ <button class="btn" onclick="qtyChange(${i},-1)">−</button>
+ ${x.qty}
+ <button class="btn" onclick="qtyChange(${i},1)">+</button>
+ </span>
+ <b>${money(x.price*x.qty)}</b>
+ </div>`).join('')||'Səbət boşdur.'}
+ <p>Yekun: <span class="total">${money(sum)}</span></p>
+ <label>Ödəniş növü</label>
+ <select id="payment"><option>Nağd</option><option>Bank kartı</option><option>Köçürmə</option></select>
+ <button class="btn primary" style="width:100%" onclick="finishSale()">Satışı tamamla</button>
+ </div>
+ `);
+ }
+
+ if(current==='Anbar'){
+ html=page('Anbar','Mövcud məhsul qalıqları',`
+ <div class="panel">
+ <table>
+ <tr><th>Məhsul</th><th>Miqdar</th><th>Vahid</th><th></th></tr>
+ ${data.stock.map((x,i)=>`
+ <tr><td>${x.name}</td><td>${x.qty}</td><td>${x.unit}</td>
+ <td><button class="btn danger" onclick="removeStock(${i})">Sil</button></td></tr>
+ `).join('')||'<tr><td colspan="4">Anbarda məhsul yoxdur.</td></tr>'}
+ </table>
+ <button class="btn primary" onclick="go('Məhsul qəbulu')">+ Məhsul qəbulu</button>
+ </div>
+ `);
+ }
+
+ if(current==='Məhsul qəbulu'){
+ html=page('Məhsul qəbulu','Yeni məhsul və miqdar qeydiyyatı',`
+ <div class="panel">
+ <form onsubmit="addStock(event)">
+ <label>Məhsulun adı</label><input id="stockName" required>
+ <label>Miqdar</label><input id="stockQty" type="number" step="0.001" min="0.001" required>
+ <label>Ölçü vahidi</label>
+ <select id="stockUnit">
+ <option>qram</option><option>kq</option><option>ədəd</option>
+ <option>litr</option><option>ml</option><option>paket</option>
+ </select>
+ <button class="btn primary">Anbara əlavə et</button>
+ </form>
+ </div>
+ `);
+ }
+
+ if(current==='Xərclər'){
+ html=page('Xərclər','Gündəlik biznes xərcləri',`
+ <div class="panel">
+ <form onsubmit="addExpense(event)">
+ <label>Xərcin adı</label><input id="expenseName" placeholder="Məs: Məhsul alışları" required>
+ <label>Məbləğ (AZN)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" required>
+ <button class="btn primary">Xərci yadda saxla</button>
+ </form>
+ </div>
+ <div class="panel">
+ <h2>Xərc siyahısı</h2>
+ ${data.expenses.slice().reverse().map(x=>
+ `<div class="row"><span>${x.name}</span><b>${money(x.amount)}</b></div>`
+ ).join('')||'Xərc qeydə alınmayıb.'}
+ </div>
+ `);
+ }
+
+ if(current==='Hesabatlar'){
+ const today=new Date().toDateString();
+ const daily=data.sales.filter(x=>new Date(x.date).toDateString()===today);
+ const dailyTotal=daily.reduce((s,x)=>s+x.total,0);
+ html=page('Hesabatlar','Satış və maliyyə göstəriciləri',`
+ <div class="stats">
+ <div class="card"><div class="statlabel">Ümumi satış</div><div class="statvalue">${money(sales)}</div></div>
+ <div class="card"><div class="statlabel">Ümumi xərclər</div><div class="statvalue">${money(expenses)}</div></div>
+ <div class="card"><div class="statlabel">Satış sayı</div><div class="statvalue">${data.sales.length}</div></div>
+ <div class="card"><div class="statlabel">Bugünkü satış</div><div class="statvalue">${money(dailyTotal)}</div></div>
+ </div>
+ <div class="panel">
+ <h2>Ümumi fərq</h2>
+ <div class="total">${money(sales-expenses)}</div>
+ <p class="note">Bu göstərici satışdan qeydə alınmış xərclərin çıxılması ilə hesablanır; xalis mənfəət deyil.</p>
+ </div>
+ <div class="panel">
+ <h2>Satış tarixçəsi</h2>
+ ${data.sales.slice().reverse().map(x=>`
+ <div class="row"><span>${new Date(x.date).toLocaleString('az-AZ')}<br><small>${x.payment}</small></span><b>${money(x.total)}</b></div>
+ `).join('')||'Satış yoxdur.'}
+ </div>
+ `);
+ }
+
+ if(current==='İşçilər'){
+ html=page('İşçilər','İşçi siyahısı və vəzifələr',`
+ <div class="panel">
+ <form onsubmit="addStaff(event)">
+ <label>İşçinin adı</label><input id="employeeName" required>
+ <label>Vəzifə</label>
+ <select id="employeeRole">
+ <option>Kassir</option><option>Mətbəx işçisi</option>
+ <option>Anbardar</option><option>Kuryer</option><option>Menecer</option>
+ </select>
+ <button class="btn primary">İşçi əlavə et</button>
+ </form>
+ </div>
+ <div class="panel">
+ <h2>İşçilərin siyahısı</h2>
+ ${data.staff.map((x,i)=>`
+ <div class="row"><span>${x.name}<br><small>${x.role}</small></span>
+ <button class="btn danger" onclick="removeStaff(${i})">Sil</button></div>
+ `).join('')||'İşçi əlavə edilməyib.'}
+ <p class="note">Bu mərhələdə siyahı yaradılır. Şəxsi giriş və səlahiyyətlər hələ aktiv deyil.</p>
+ </div>
+ `);
+ }
+
+ if(current==='Məlumatların ehtiyat nüsxəsi'){
+ html=page('Ehtiyat nüsxəsi','Məlumatlarını saxla və bərpa et',`
+ <div class="panel">
+ <h2>Yedəkləmə</h2>
+ <p class="note">Satış, anbar, xərclər və işçi siyahısını JSON faylı kimi cihazına saxla.</p>
+ <button class="btn primary" onclick="backup()">Ehtiyat nüsxəsini yüklə</button>
+ </div>
+ <div class="panel">
+ <h2>Bərpa</h2>
+ <label>Əvvəlki ehtiyat faylını seç</label>
+ <input type="file" accept=".json,application/json" onchange="restoreFile(event)">
+ </div>
+ `);
+ }
+
+ document.getElementById('main').innerHTML=html;
+}
+render();
+</script>
+</body>
+</html>
+
